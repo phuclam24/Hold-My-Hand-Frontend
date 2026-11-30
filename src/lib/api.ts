@@ -50,9 +50,12 @@ export const api = axios.create({
 })
 
 api.interceptors.request.use((config) => {
-  const isLoginOrRefresh =
-    config.url?.includes('/api/auth/login') || config.url?.includes('/api/auth/refresh')
-  if (isLoginOrRefresh) {
+  const isAnonymousAuth =
+    config.url?.includes('/api/auth/login') ||
+    config.url?.includes('/api/auth/register') ||
+    config.url?.includes('/api/auth/refresh') ||
+    config.url?.includes('/api/auth/google')
+  if (isAnonymousAuth) {
     delete config.headers.Authorization
     return config
   }

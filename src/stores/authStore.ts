@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { User, LoginRequest, LoginResponse, RegisterRequest } from '@/types'
+import type { User, LoginRequest, LoginResponse, RegisterRequest, RegisterResponse } from '@/types'
 import { authApi } from '@/api'
 
 interface AuthState {
@@ -11,7 +11,7 @@ interface AuthState {
   isLoading: boolean
   error: string | null
   login: (credentials: LoginRequest) => Promise<User>
-  register: (data: RegisterRequest) => Promise<void>
+  register: (data: RegisterRequest) => Promise<RegisterResponse>
   logout: () => Promise<void>
   refreshAccessToken: () => Promise<void>
   clearError: () => void
@@ -65,12 +65,23 @@ export const useAuthStore = create<AuthState>()(
       register: async (data: RegisterRequest) => {
         set({ isLoading: true, error: null })
         try {
-          await authApi.register(data)
+          const res = await authApi.register(data)
           set({ isLoading: false })
+          return res
         } catch (error: any) {
-          const message = error.response?.data?.message || error.response?.data || 'Đăng ký thất bại'
+          let message = 'Đăng ký thất bại'
+          if (error.response?.status === 409) {
+            message =
+              error.response?.data?.message ||
+              (typeof error.response?.data === 'string' ? error.response.data : '') ||
+              'Tên đăng nhập hoặc email đã được sử dụng. Vui lòng chọn thông tin khác.'
+          } else if (error.response?.data?.message) {
+            message = error.response.data.message
+          } else if (typeof error.response?.data === 'string') {
+            message = error.response.data
+          }
           set({
-            error: typeof message === 'string' ? message : 'Đăng ký thất bại',
+            error: message,
             isLoading: false,
           })
           throw error

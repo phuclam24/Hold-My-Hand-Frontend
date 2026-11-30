@@ -66,12 +66,20 @@ export default function GlassHeader({ onMenu, authed, onJoin, onLogin }: GlassHe
               VÀO SẢNH CHƠI
             </motion.button>
           ) : (
-            <button
-              onClick={onLogin}
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-white/10 border border-white/20 hover:bg-white/20 text-white text-xs font-bold rounded-lg transition-all"
-            >
-              ĐĂNG NHẬP
-            </button>
+            <div className="hidden sm:flex items-center gap-2">
+              <button
+                onClick={onLogin}
+                className="inline-flex items-center gap-2 px-3.5 py-2 bg-white/10 border border-white/20 hover:bg-white/20 text-white text-xs font-bold rounded-lg transition-all"
+              >
+                ĐĂNG NHẬP
+              </button>
+              <Link
+                to="/register"
+                className="inline-flex items-center gap-2 px-3.5 py-2 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-xs font-bold rounded-lg shadow-[0_0_20px_rgba(243,178,46,0.35)] transition-all"
+              >
+                ĐĂNG KÝ
+              </Link>
+            </div>
           )}
 
           <motion.button

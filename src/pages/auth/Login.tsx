@@ -1,19 +1,30 @@
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useAuthStore } from '@/stores'
 import { notify } from '@/lib/toast'
-import { ArrowLeft, X, Eye, EyeOff, LogIn, Loader2 } from 'lucide-react'
+import { ArrowLeft, X, Eye, EyeOff, LogIn, Loader2, CheckCircle2 } from 'lucide-react'
 import ParticleCanvas from '@/components/landing/ParticleCanvas'
 
 export default function Login() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { login, isLoading, error, clearError } = useAuthStore()
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [focused, setFocused] = useState<string | null>(null)
+  const [registeredSuccess, setRegisteredSuccess] = useState(false)
+
+  useEffect(() => {
+    if (location.state?.registered) {
+      setRegisteredSuccess(true)
+      if (location.state?.username) {
+        setEmail(location.state.username)
+      }
+    }
+  }, [location.state])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -165,6 +176,17 @@ export default function Login() {
             <br />
             POINT
           </h2>
+
+          {registeredSuccess && (
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mb-4 flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs font-medium text-emerald-300"
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+              <span>Đăng ký thành công! Vui lòng nhập mật khẩu để đăng nhập.</span>
+            </motion.div>
+          )}
 
           {error && (
             <motion.div

@@ -19,7 +19,7 @@ export interface RegisterRequest {
   username: string
   email: string
   password: string
-  displayName: string
+  displayName?: string
 }
 
 export interface LoginResponse {
@@ -35,11 +35,11 @@ export interface LoginResponse {
 }
 
 export interface RegisterResponse {
-  userId: string
-  username: string
-  email: string
-  displayName: string
-  message: string
+  userId?: string
+  username?: string
+  email?: string
+  displayName?: string
+  message?: string
 }
 
 export interface TokenResponse {
